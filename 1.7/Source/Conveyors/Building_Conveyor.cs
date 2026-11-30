@@ -729,7 +729,10 @@ namespace VanillaFurnitureExpandedFactory
         public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
         {
             InvalidateNeighborCaches();
-            EjectItems();
+            if (mode != DestroyMode.WillReplace || BeingTransportedOnGravship is false)
+            {
+                EjectItems();
+            }
             base.DeSpawn(mode);
             cachedMap.mapDrawer.MapMeshDirty(cachedPos, MapMeshFlagDefOf.Things);
             cachedMap = null;
@@ -1739,7 +1742,7 @@ namespace VanillaFurnitureExpandedFactory
             if (Scribe.mode == LoadSaveMode.Saving && IsSplitter)
             {
                 int baselineCount = StorageSettings.EverStorableFixedSettings().filter.AllowedDefCount;
-                allowedEverything = storageSettings.filter.AllowedDefCount >= baselineCount;
+                allowedEverything = GetStoreSettings().filter.AllowedDefCount >= baselineCount;
             }
 
             Scribe_Values.Look(ref allowedEverything, "allowedEverything", false);
@@ -1857,10 +1860,7 @@ namespace VanillaFurnitureExpandedFactory
                     if (outputs.Count == 2)
                     {
                         string outputsPrefix = outputs[0].ToStringWord() + outputs[1].ToStringWord();
-                        Rot4 outputDir = cachedSingleOutput.IsValid
-                            ? cachedSingleOutput
-                            : Rot4.FromIntVec3(ForwardCell - cachedPos);
-                        string rotationSuffix = outputDir.ToStringWord().ToLower();
+                        var rotationSuffix = Rotation.ToStringWord().ToLower();
                         texturePath = $"{Props.baseTexPath}/ConveyorSplitter_{outputsPrefix}_{rotationSuffix}";
                         useSingleGraphic = true;
                     }

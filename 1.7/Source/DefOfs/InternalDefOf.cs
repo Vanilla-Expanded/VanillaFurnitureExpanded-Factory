@@ -37,8 +37,10 @@ namespace VanillaFurnitureExpandedFactory
 		[MayRequireOdyssey]
 		public static TerrainDef HeavyBridge;
 
+		public static TerrainDef VFEF_FactoryFloor;
+
 		public static ResearchProjectDef VFE_BasicFactories;
         public static ResearchProjectDef VFE_ComplexFactories;
 
-    }
+	}
 }

@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Verse;
 
 namespace VanillaFurnitureExpandedFactory
@@ -8,16 +7,9 @@ namespace VanillaFurnitureExpandedFactory
 	{
 		static Startup()
 		{
-			foreach (TerrainDef terrainDef in DefDatabase<TerrainDef>.AllDefs)
+			if (ModsConfig.OdysseyActive)
 			{
-				if (terrainDef.IsSubstructure || ModsConfig.OdysseyActive && terrainDef == InternalDefOf.HeavyBridge)
-				{
-					terrainDef.affordances ??= new List<TerrainAffordanceDef>();
-					if (!terrainDef.affordances.Contains(InternalDefOf.FactoryFloor))
-					{
-						terrainDef.affordances.Add(InternalDefOf.FactoryFloor);
-					}
-				}
+				InternalDefOf.HeavyBridge.affordances.Add(InternalDefOf.FactoryFloor);
 			}
 		}
 	}

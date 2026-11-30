@@ -172,6 +172,7 @@ namespace VanillaFurnitureExpandedFactory
             }
             processDef.ticks = (int)(calculatedTicks * 4);
 
+            processDef.ingredients = [];
 
             if (def.stuffCategories?.Contains(StuffCategoryDefOf.Metallic) == true || def.stuffCategories?.Contains(InternalDefOf.Steeled) == true)
             {
